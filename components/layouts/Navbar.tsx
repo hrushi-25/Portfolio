@@ -50,7 +50,7 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="pointer-events-auto backdrop-blur bg-black/60 border border-white/10 rounded-2xl px-6 py-3 shadow-lg"
+        className="pointer-events-auto backdrop-blur bg-[#020617]/70 backdrop-blur-lg border border-[#1E293B] border border-white/10 rounded-2xl px-6 py-3 shadow-lg"
       >
         <div className="flex items-center gap-6 text-sm">
 

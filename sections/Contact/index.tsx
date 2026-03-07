@@ -39,8 +39,11 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl font-bold mb-4">
-            Let’s Build Something Exceptional
+          <h2 className="text-4xl md:text-5xl font-bold mb-12">
+          Get In{" "}
+          <span className="bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">
+          Touch
+          </span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             Have a project idea or collaboration opportunity? Reach out.

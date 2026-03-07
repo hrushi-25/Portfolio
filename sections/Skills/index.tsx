@@ -62,9 +62,11 @@ export default function Skills() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Technical{" "}
-            <span className="text-blue-400">Expertise</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-12">
+          Technical{" "}
+          <span className="bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">
+          Expertise
+          </span>
           </h2>
         </motion.div>
 
@@ -78,7 +80,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.2 }}
               viewport={{ once: true }}
-              className="backdrop-blur bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 transition"
+              className="backdrop-blur bg-[#111827]/60 backdrop-blur-lg border border-[#1E293B] border border-white/10 rounded-xl p-8 hover:bg-white/10 transition"
             >
               <h3 className="text-xl font-semibold mb-6 text-blue-400">
                 {group.category}

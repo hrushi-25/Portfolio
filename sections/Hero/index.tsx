@@ -47,7 +47,8 @@ export default function Hero() {
         behavior: "smooth",
       })
     }
-    className="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-lg"
+    className="px-6 py-3 bg-gradient-to-r from-[#3B82F6] to-[#A855F7]
+    hover:opacity-90 transition rounded-lg"
   >
     View Projects
   </button>
@@ -58,7 +59,7 @@ export default function Hero() {
         behavior: "smooth",
       })
     }
-    className="px-6 py-3 border border-white/20 hover:border-white/40 transition rounded-lg"
+    className="px-6 py-3 bg-[#F97373] hover:bg-[#FB7185] transition rounded-lg"
   >
     Contact Me
   </button>

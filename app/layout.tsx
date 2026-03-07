@@ -30,12 +30,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="relative min-h-screen bg-black text-white overflow-x-hidden">
+      <body className="relative min-h-screen bg-[#020617] text-[#F8FAFC] overflow-x-hidden">
 
         {/* Global Background Glows */}
         <div className="pointer-events-none fixed inset-0 -z-10">
-          <div className="absolute top-[-200px] right-[-200px] w-[600px] h-[600px] bg-blue-500 rounded-full blur-[150px] opacity-30" />
-          <div className="absolute bottom-[-200px] left-[-200px] w-[600px] h-[600px] bg-purple-500 rounded-full blur-[150px] opacity-30" />
+          <div className="absolute top-[-200px] right-[-200px] w-[600px] h-[600px] bg-[#3B82F6] rounded-full blur-[180px] opacity-30 animate-pulse" />
+          <div className="absolute bottom-[-200px] left-[-200px] w-[600px] h-[600px] bg-[#A855F7] rounded-full blur-[180px] opacity-30 animate-pulse" />
         </div>
 
         <ScrollProgress />

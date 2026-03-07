@@ -33,8 +33,11 @@ export default function CertificationsSection() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4">
-            Certifications
+          <h2 className="text-4xl md:text-5xl font-bold mb-12">
+          Professional{" "}
+          <span className="bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">
+          Certifications
+          </span>
           </h2>
           <p className="text-gray-400 max-w-2xl">
             Verified learning and technical validation.
