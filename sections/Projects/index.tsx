@@ -1,102 +1,97 @@
 "use client";
 import { motion } from "framer-motion";
-import TiltCard from "@/components/ui/TiltCard";
+import { Github } from "lucide-react";
 
 export default function Projects() {
   const projects = [
     {
       title: "Salon Appointment Management System",
       description:
-        "A full-stack web application to manage salon bookings, employees, and schedules.",
-      tech: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+        "Full-stack booking and analytics dashboard application.",
       github: "https://github.com/hrushi-25/salon-appointment-management-",
     },
     {
-      title: "Chat2Doc",
+      title: "Chat2Doc AI Assistant",
       description:
-        "Chat2Doc is an AI-powered document generation system designed to transform user instructions into clean, structured, and export-ready documents. Built using NLP and machine-learning techniques, Chat2Doc enables users to create reports, summaries, formatted explanations, and project documentation with minimal effort.",
-      tech: ["Python", "Scikit-learn", "Pandas"],
+        "AI-powered document interaction using embeddings and vector search.",
       github: "https://github.com/hrushi-25/Chat2Doc",
     },
     {
-      title: "Face Emotion Recoginition System",
+      title: "Face Recognition Attendance System",
       description:
-        "An AI-powered image classification system with web interface.",
-      tech: ["Python", "TensorFlow", "Streamlit", "OpenCv"],
+        "Real-time face detection and attendance automation system.",
       github: "https://github.com/hrushi-25/Face-emotion-recoginition-system",
     },
     {
-      title: "Visitor Counter with Temperature Sensor",
+      title: "Image Classification System",
       description:
-        "IoT project to count visitors and display real-time temperature.",
-      tech: ["Arduino", "Sensors", "Embedded C"],
-      github: "https://github.com/yourusername/visitor-counter",
+        "CNN-based deep learning model for image category prediction.",
+      github: "https://github.com/YOUR_GITHUB_LINK",
     },
   ];
 
   return (
-    <section id="projects" className="relative min-h-screen py-32 px-8">
+    <section id="projects" className="relative py-24 px-8">
       <div className="max-w-6xl mx-auto">
-        
+
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold mb-12 text-center"
+          className="text-4xl font-bold mb-16 text-center"
         >
-          Projects
+           Projects
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="border border-white/10 rounded-2xl overflow-hidden">
+
+          {/* Header Row */}
+          <div className="grid grid-cols-12 px-6 py-4 border-b border-white/10 text-sm uppercase text-gray-400">
+            <div className="col-span-4">Project</div>
+            <div className="col-span-6">Description</div>
+            <div className="col-span-2 text-right">Repo</div>
+          </div>
+
+          {/* Project Rows */}
           {projects.map((project, index) => (
-            <TiltCard key={index}>
-              <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="relative group rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur"
-            >
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-xl opacity-0 group-hover:opacity-100 transition" />
+  <motion.div
+    key={index}
+    initial={{ opacity: 0, y: 25 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ delay: index * 0.12, duration: 0.6 }}
+    viewport={{ once: true }}
+    whileHover={{
+      y: -6,
+      transition: { duration: 0.2 }
+    }}
+    className="grid grid-cols-12 px-6 py-6 border-b border-white/10 items-center 
+               hover:bg-white/5 transition duration-300 group"
+  >
+    {/* Left - Title */}
+    <div className="col-span-4 font-semibold group-hover:text-blue-400 transition">
+      {project.title}
+    </div>
 
-              <div className="relative flex flex-col h-full">
-                <div>
-                  <h3 className="text-2xl font-semibold mb-3">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-400 mb-4">
-                    {project.description}
-                  </p>
+    {/* Center - Description */}
+    <div className="col-span-6 text-gray-400 text-sm">
+      {project.description}
+    </div>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/10"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+    {/* Right - GitHub */}
+    <div className="col-span-2 flex justify-end">
+      <a
+        href={project.github}
+        target="_blank"
+        className="p-2 rounded-lg border border-white/10 
+                   hover:border-blue-500 hover:bg-blue-500/10 
+                   transition duration-300 hover:scale-110"
+      >
+        <Github size={18} />
+      </a>
+    </div>
+  </motion.div>
+))}
 
-                <div className="mt-auto">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition text-sm"
-                  >
-                    View Code on GitHub →
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-            </TiltCard>
-          ))}
         </div>
 
       </div>

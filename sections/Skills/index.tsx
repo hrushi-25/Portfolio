@@ -1,55 +1,119 @@
 "use client";
+
 import { motion } from "framer-motion";
 
-export default function Skills() {
-  const skills = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "Python",
-    "Machine Learning",
-    "Git & GitHub",
-    "Node.js",
-    "SQL",
-  ];
+const skills = [
+  {
+    category: "Backend",
+    items: [
+      { name: "Python", level: 70 },
+      { name: "Django", level: 50 },
+      { name: "Flask", level: 65 },
+      { name: "REST APIs", level: 65 },
+      { name: "SQL", level: 75 },
+      { name: "Database Design", level: 30 }
+    ],
+  },
+  {
+    category: "Frontend",
+    items: [
+      { name: "HTML", level: 90 },
+      { name: "CSS", level: 85 },
+      { name: "JavaScript", level: 80 },
+      { name: "React", level: 55 },
+      { name: "Next.js", level: 75 },
+      { name: "Tailwind CSS", level: 60 }
+    ],
+  },
+  {
+    category: "AI / Machine Learning",
+    items: [
+      { name: "Machine Learning", level: 65 },
+      { name: "Scikit-learn", level: 50 },
+      { name: "Pandas", level: 75 },
+      { name: "NumPy", level: 50 },
+      { name: "Data Analysis", level: 60 },
+      { name: "Model Evaluation", level: 75 }
+    ],
+  },
+  {
+    category: "Tools & Technologies",
+    items: [
+      { name: "Git & GitHub", level: 85 },
+      { name: "VS Code", level: 90 },
+      { name: "Docker (Basic)", level: 60 },
+      { name: "Linux (Basic)", level: 65 },
+      { name: "API Integration", level: 75 },
+      { name: "Deployment (Vercel)", level: 80 }
+    ],
+  }
+];
 
+export default function Skills() {
   return (
-    <section id="skills" className="relative min-h-screen py-32 px-8">
+    <section id="skills" className="py-28 px-8">
       <div className="max-w-6xl mx-auto">
-        
-        <motion.h2
+
+        {/* Title */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold mb-12 text-center"
+          viewport={{ once: true }}
+          className="text-center mb-16"
         >
-          Skills & Tech Stack
-        </motion.h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Technical{" "}
+            <span className="text-blue-400">Expertise</span>
+          </h2>
+        </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
+        {/* Skill Cards */}
+        <div className="grid md:grid-cols-3 gap-8">
+
+          {skills.map((group, index) => (
             <motion.div
-              key={skill}
-              initial={{ opacity: 0, y: 30 }}
+              key={group.category}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              whileHover={{ y: -6 }}
-              className="relative group"
+              className="backdrop-blur bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 transition"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-xl rounded-xl opacity-0 group-hover:opacity-100 transition" />
-              <div className="relative bg-white/5 border border-white/10 rounded-xl p-6 text-center backdrop-blur">
-                <span className="text-lg font-medium">{skill}</span>
+              <h3 className="text-xl font-semibold mb-6 text-blue-400">
+                {group.category}
+              </h3>
+
+              <div className="space-y-5">
+                {group.items.map((skill) => (
+                  <div key={skill.name}>
+                    
+                    {/* Skill Label */}
+                    <div className="flex justify-between mb-2 text-sm">
+                      <span>{skill.name}</span>
+                      <span className="text-gray-400">
+                        {skill.level}%
+                      </span>
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.level}%` }}
+                        transition={{ duration: 1 }}
+                        viewport={{ once: true }}
+                        className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
+                      />
+                    </div>
+
+                  </div>
+                ))}
               </div>
             </motion.div>
           ))}
-        </div>
 
+        </div>
       </div>
     </section>
   );

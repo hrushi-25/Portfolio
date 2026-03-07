@@ -2,16 +2,21 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Github, Linkedin, FileText, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/lib/useTheme";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Github, Linkedin, FileText } from "lucide-react";
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const [active, setActive] = useState("projects");
 
   useEffect(() => {
+    if (!isHome) return;
+
     const handleScroll = () => {
-      const sections = ["projects", "skills", "contact"];
+      const sections = ["projects", "skills", "certifications", "contact"];
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
       for (const id of sections) {
@@ -32,10 +37,10 @@ export default function Navbar() {
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
   const linkClass = (id: string) =>
-    active === id
+    active === id && isHome
       ? "text-white"
       : "text-gray-400 hover:text-white transition";
 
@@ -45,31 +50,40 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="pointer-events-auto backdrop-blur bg-white/40 dark:bg-black/40 border border-white/10 rounded-2xl px-6 py-3 shadow-lg"
+        className="pointer-events-auto backdrop-blur bg-black/60 border border-white/10 rounded-2xl px-6 py-3 shadow-lg"
       >
         <div className="flex items-center gap-6 text-sm">
 
-          {/* Logo */}
-          <span className="font-semibold text-white mr-2">
+          <Link
+            href="/"
+            className="font-semibold text-white mr-2 hover:text-blue-400 transition"
+          >
             Hrishikesh
-          </span>
+          </Link>
 
-          {/* Nav links */}
-          <a href="#projects" className={linkClass("projects")}>
+          <Link href="/#projects" className={linkClass("projects")}>
             Projects
-          </a>
-          <a href="#skills" className={linkClass("skills")}>
+          </Link>
+
+          <Link href="/#skills" className={linkClass("skills")}>
             Skills
-          </a>
-          <a href="#contact" className={linkClass("contact")}>
+          </Link>
+
+          <Link
+          href="/certifications"
+          className="text-gray-400 hover:text-white transition"
+          >
+          Certifications
+          </Link>
+
+          <Link href="/#contact" className={linkClass("contact")}>
             Contact
-          </a>
+          </Link>
 
           <div className="w-px h-4 bg-white/20 mx-1" />
 
-          {/* Social */}
           <a
-            href="https://github.com/YOUR_GITHUB_USERNAME"
+            href="https://github.com/hrushi-25"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition"
@@ -78,7 +92,7 @@ export default function Navbar() {
           </a>
 
           <a
-            href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME"
+            href="https://www.linkedin.com/in/hrishikesh-rathod-060328320?utm_source=share_via&utm_content=profile&utm_medium=member_android"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition"
@@ -88,15 +102,6 @@ export default function Navbar() {
 
           <div className="w-px h-4 bg-white/20 mx-1" />
 
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-md hover:bg-white/10 transition"
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          {/* Resume */}
           <a
             href="/resume"
             target="_blank"

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "../components/ui/ScrollProgress";
-
-
 import Navbar from "../components/layouts/Navbar";
 import Footer from "../components/layouts/Footer";
 
@@ -28,12 +26,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-    <body className="min-h-screen bg-white text-black dark:bg-white dark:bg-black dark:text-white transition-colors duration-300">
-    <ScrollProgress />
-    <Navbar />
-    {children}
-  </body>
-</html>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body className="relative min-h-screen bg-black text-white overflow-x-hidden">
+
+        {/* Global Background Glows */}
+        <div className="pointer-events-none fixed inset-0 -z-10">
+          <div className="absolute top-[-200px] right-[-200px] w-[600px] h-[600px] bg-blue-500 rounded-full blur-[150px] opacity-30" />
+          <div className="absolute bottom-[-200px] left-[-200px] w-[600px] h-[600px] bg-purple-500 rounded-full blur-[150px] opacity-30" />
+        </div>
+
+        <ScrollProgress />
+        <Navbar />
+
+        <main className="relative z-10">
+          {children}
+        </main>
+
+        <Footer />
+      </body>
+    </html>
   );
 }
