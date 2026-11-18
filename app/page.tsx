@@ -1,34 +1,34 @@
 import Hero from "@/sections/Hero";
-import Skills from "@/sections/Skills";
+import Ethos from "@/sections/Ethos";
 import Projects from "@/sections/Projects";
-import Contact from "@/sections/Contact";
+import Skills from "@/sections/Skills";
 import Experience from "@/sections/Experience";
 import Certifications from "@/sections/Certifications";
+import Contact from "@/sections/Contact";
 
 export default function Home() {
   return (
-    <div className="snap-y snap-mandatory">
+    <div className="relative w-full flex flex-col bg-[#030906] overflow-x-hidden">
+      {/* 1. Sylva — Living Green Hero Section */}
+      <Hero />
 
-      <div className="snap-start">
-        <Hero />
-      </div>
+      {/* 2. Living Systems Architecture & Ethos */}
+      <Ethos />
 
-      <div className="snap-start">
-        <Projects />
-      </div>
+      {/* 3. Featured Ecosystem Deployments (Projects) */}
+      <Projects />
 
-      <div className="snap-start">
-        <Skills />
-      </div>
+      {/* 4. Living Technical Ecosystem & Matrix (Skills) */}
+      <Skills />
 
-      <div className="snap-start">
-        <Certifications />
-      </div>
+      {/* 5. Evolutionary Journey & Growth Rings (Experience) */}
+      <Experience />
 
-      <div className="snap-start">
-        <Contact />
-      </div>
+      {/* 6. Accredited Credentials & Validations (Certifications) */}
+      <Certifications />
 
+      {/* 7. Communications Terminal (Contact) */}
+      <Contact />
     </div>
   );
 }
